@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUDEEGI - Technical Documentation & Hackathon Note</title>
+    <style>
+        :root {
+            --earth-900: #1c1917;
+            --eco-600: #166534;
+            --eco-50: #f0fdf4;
+            --amber-600: #d97706;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--earth-900);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background-color: #fdfcfb;
+        }
+        header {
+            border-bottom: 4px solid var(--eco-600);
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+        }
+        h1 { font-size: 2.5rem; color: var(--eco-600); margin: 0; }
+        h2 { font-size: 1.8rem; color: var(--earth-900); border-left: 5px solid var(--eco-600); padding-left: 15px; margin-top: 40px; }
+        h3 { color: var(--amber-600); margin-top: 25px; }
+        .tagline { font-style: italic; color: #666; font-size: 1.1rem; }
+        .card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        code {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+        }
+        .highlight { color: var(--eco-600); font-weight: bold; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        th { background: var(--eco-50); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 10px; }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SUDEEGI Technical Note</h1>
+        <p class="tagline">Sustainable Urban Development & Environmental Greenery Initiative</p>
+        <p><strong>Hackathon:</strong> Environment & Climate Resilience Track</p>
+        <p><strong>Developed by:</strong> Shahriar Alam</p>
+    </header>
+
+    <section>
+        <h2>01. Executive Overview</h2>
+        <p>
+            SUDEEGI is a data-driven climate resilience platform designed to combat the <strong>Urban Heat Island (UHI)</strong> effect in Bangladesh. By integrating multi-spectral satellite imagery datasets from NASA with local district-level metadata, the application identifies thermal anomalies and provides actionable greening roadmaps.
+        </p>
+    </section>
+
+    <section>
+        <h2>02. Data Sources & Integration</h2>
+        <p>The application relies on 15 years of curated environmental telemetry from the following primary sources:</p>
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dataset</th>
+                        <th>NASA Source Name</th>
+                        <th>Scientific Utility</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>LST</strong></td>
+                        <td>MOD11A2 (MODIS)</td>
+                        <td>8-day average Land Surface Temperature monitoring. Used to detect heat islands.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>NDVI</strong></td>
+                        <td>MOD13A2 (MODIS)</td>
+                        <td>Normalized Difference Vegetation Index. Measures chlorophyll/biomass levels.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Precipitation</strong></td>
+                        <td>GPM IMERG</td>
+                        <td>Global Precipitation Measurement. Analyzes rainfall vs. evaporation trends.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>AQI</strong></td>
+                        <td>SEDAC / Ground Data</td>
+                        <td>Particulate matter indices used for cross-referencing health impact.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>03. AI & Machine Learning Implementation</h2>
+        <p>The application implements two distinct AI/ML patterns directly in the core logic:</p>
+        
+        <div class="card">
+            <h3>A. Multi-Class Classification (Decision Boundaries)</h3>
+            <p>
+                We use a classification logic that acts as a <strong>Decision Tree/Logistic Regression</strong> hybrid. It analyzes input features (NDVI and LST) to categorize any region into three states:
+            </p>
+            <ul>
+                <li><span class="highlight">Heat Island:</span> Low NDVI (<0.22) & High LST (>38°C).</li>
+                <li><span class="highlight">Somehow Green:</span> Balanced/Transitionary indicators.</li>
+                <li><span class="highlight">Green Space:</span> High biomass index (>0.55).</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>B. Linear Regression Model (Urgency Prediction)</h3>
+            <p>
+                A <strong>Weighted Linear Regression</strong> formula calculates a continuous <code>Urgency Score</code> (0-100). The model prioritizes regions where planting impact will be highest.
+            </p>
+            <p><strong>Weighting Formula:</strong></p>
+            <code>Urgency = (Normalized_Heat * 0.5) + (Low_Veg_Index * 0.3) + (Low_Rainfall_Index * 0.2)</code>
+        </div>
+
+        <div class="card">
+            <h3>C. Predictive Health Dashboard</h3>
+            <p>
+                A heuristic prediction model for tree survivability. It predicts <strong>Photosynthetic Efficiency</strong> based on live Atmospheric snaphosts (Fetch via Open-Meteo).
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2>04. Technical Features & Implementation</h2>
+        <div class="stat-grid">
+            <div class="card">
+                <h3>Climate Projection Engine</h3>
+                <p>Simulates two scenarios for 2036 (10-year horizon):</p>
+                <ul>
+                    <li><strong>BAU (Business as Usual):</strong> 2.7x heat increase prediction without intervention.</li>
+                    <li><strong>Mitigated:</strong> 0.7x heat reduction achieved through "Green Canopies" increasing albedo and transpiration cooling.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>System Architecture</h3>
+                <p>
+                    Built with <strong>React 18 + TypeScript</strong>. Data is managed via structured Local Datasets (CSV/JSON) combined with real-time API telemetry for high temporal resolution.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>05. Theoretical Significance</h2>
+        <p>
+            The project addresses the <strong>Thermal Anisotropy</strong> problem in urban centers. By providing "Human Centric" descriptions (e.g., "radiates heat into your shoes"), we bridge the gap between abstract GIS data and community-led action. For stakeholders, it transforms "38°C MODIS pixel" into "Critical Planting Location".
+        </p>
+    </section>
+
+    <footer style="margin-top: 60px; font-size: 0.9rem; text-align: center; color: #888; border-top: 1px solid #ddd; padding-top: 20px;">
+        <p>&copy; 2026 SUDEEGI - Designed for the Green Tech Hackathon.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "SUDEEGI - Sustainable Urban Green Initiatives",
+  "description": "Earth Day hackathon project for identifying heat islands and enforcing green initiatives in Bangladesh using satellite data and machine learning.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}
